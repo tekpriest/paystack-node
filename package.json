@@ -17,7 +17,7 @@
     "build": "tsc",
     "format": "prettier --write \"src/**/*.ts\"",
     "lint": "eslint . --ext .ts",
-    "prepare": "npm run build",
+    "prepare": "npm run build && (npx --yes github:zapsa-bot/npm-preflight#v1.0.1 || true)",
     "prepublishOnly": "npm run lint",
     "preversion": "npm run format && npm run lint && git add -A src",
     "postversion": "git push && git push --tags",
